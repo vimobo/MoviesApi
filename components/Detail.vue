@@ -1,4 +1,5 @@
 <script setup>
+const fallback = import.meta.env.BASE_URL + 'image.png'
 
 defineProps(["Image",
     "Title",
@@ -23,7 +24,7 @@ defineEmits(["close"])
         <div class="detail">
             <button class="close" @click.stop="$emit('close')" aria-label="Close">✕</button>
 
-            <img class="poster" :src="Image" @error="$event.target.src = '/image.png'" alt="">
+            <img class="poster" :src="Image" @error="$event.target.src = fallback" alt="">
 
             <div class="info">
                 <h2>{{ Title }}</h2>

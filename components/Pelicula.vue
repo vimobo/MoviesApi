@@ -1,4 +1,5 @@
 <script setup>
+const fallback = import.meta.env.BASE_URL + 'image.png'
 
 const props = defineProps(['title','description', 'image', 'year', 'isFavorite'])
 defineEmits(['favorite'])
@@ -10,7 +11,7 @@ defineEmits(['favorite'])
 
     <div class="movie">
 
-      <img class="cover" :src="image" @error="$event.target.src = '/image.png'" >
+      <img class="cover" :src="image" @error="$event.target.src = fallback" >
       <div class="caption">
         <h3>{{ title }}</h3>
         <p>{{ description }}</p>
