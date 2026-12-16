@@ -76,14 +76,15 @@ defineEmits(['favorite'])
     width: 34px;
     padding: 5px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
     cursor: pointer;
-    filter: grayscale(1);
-    opacity: 0.6;
+    opacity: 2;
+    filter: invert(0.2);
+    filter: contrast(1);
+    border: 2px solid white;
   }
 
   .heart.active {
-    filter: none;
+    filter: invert(1);
     opacity: 1;
     transform: scale(1.1);
   }
